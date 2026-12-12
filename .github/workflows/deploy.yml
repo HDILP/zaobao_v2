@@ -1,9 +1,10 @@
 name: Fetch News and Trigger Vercel Deploy
 
 on:
-  schedule:
-    - cron: '7,37 1-4 * * *'
-  # 允许手动触发
+  # 定时任务已于 2026-12-12 停用：
+  # 每日早报的自动发布改由 HDILP/auto_zaobao 自带 cron 驱动（自带发布前预检），
+  # 早报数据直接来自 ALAPI，不再依赖这里的 fetch → repository_dispatch 链路。
+  # 需要刷新上游 data.json 时，手动触发本工作流即可。
   workflow_dispatch:
 
 jobs:
